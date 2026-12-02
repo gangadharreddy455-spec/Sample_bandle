@@ -9,6 +9,9 @@ resources:
           notebook_task:
             notebook_path: ../src/sample_pl/Sample_PL.ipynb
             source: WORKSPACE
+            base_parameters:
+              catalog_name: ""
+              schema_name: ""
           run_if: ALL_SUCCESS
           timeout_seconds: 0
       email_notifications:
