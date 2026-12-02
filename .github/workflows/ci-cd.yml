@@ -31,9 +31,8 @@ jobs:
 
       # Deploy the bundle to the "dev" target as defined
       # in the bundle's settings file.
-      -       - run: databricks bundle deploy
-        working-directory: Sample_Bandle
-        env:
-          DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
-          DATABRICKS_BUNDLE_TARGET: dev
- 
+      -       - name: Deploy bundle to dev
+  working-directory: Sample_Bandle
+  run: databricks bundle deploy --target dev
+  env:
+    DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
