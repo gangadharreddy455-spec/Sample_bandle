@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    Sample_PL:
+      name: Sample_PL
+      tasks:
+        - task_key: Sample
+          notebook_task:
+            notebook_path: ../src/notebooks/Sample_PL.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+
+
