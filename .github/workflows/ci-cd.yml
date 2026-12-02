@@ -1,40 +1,30 @@
-# This workflow validates, deploys, and runs the specified bundle
-# within a pre-production target named "dev".
-name: 'Dev deployment'
+name: Dev deployment
 
-# Ensure that only a single job or workflow using the same concurrency group
-# runs at a time.
-concurrency: 1
-
-# Trigger this workflow whenever a pull request is opened against the repo's
-# main branch or an existing pull request's head branch is updated.
 on:
   push:
     branches:
       - dev
+      - feature/Gangadhar
+  workflow_dispatch:
+
+concurrency:
+  group: databricks-dev-deployment
+  cancel-in-progress: false
 
 jobs:
-  # Used by the "pipeline_update" job to deploy the bundle.
-  # Bundle validation is automatically performed as part of this deployment.
-  # If validation fails, this workflow fails.
   deploy:
-    name: 'Deploy bundle'
+    name: Deploy bundle
     runs-on: ubuntu-latest
 
     steps:
-      # Check out this repo, so that this workflow can access it.
-      - uses: actions/checkout@v3
+      - name: Check out repository
+        uses: actions/checkout@v4
 
-      # Download the Databricks CLI.
-      # See https://github.com/databricks/setup-cli
-      - uses: databricks/setup-cli@main
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
 
-      # Deploy the bundle to the "dev" target as defined
-      # in the bundle's settings file.
-      - run: databricks bundle deploy
+      - name: Deploy bundle to dev
         working-directory: Sample_Bandle
+        run: databricks bundle deploy --target dev
         env:
           DATABRICKS_TOKEN: ${{ secrets.SP_TOKEN }}
-          DATABRICKS_BUNDLE_TARGET: dev
-
- 
